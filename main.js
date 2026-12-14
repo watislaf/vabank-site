@@ -199,7 +199,7 @@
   });
 
   /* ---------- districts road ---------- */
-  const names = ['Neon Mile', 'Old Harbor', 'Casino Row', 'High Rise', 'The Exchange', 'Salt Flats', 'Midnight Pass', 'Dawn Bridge', 'Freight Yard', 'Wind Farm', 'Redwood Run', 'Glacier Lake', 'Ember Works', 'Skyport', 'Signal Ridge', 'Beacon Point'];
+  const names = ['Neon Mile', 'Old Harbor', 'Theater Row', 'High Rise', 'The Exchange', 'Salt Flats', 'Midnight Pass', 'Dawn Bridge', 'Freight Yard', 'Wind Farm', 'Redwood Run', 'Glacier Lake', 'Ember Works', 'Skyport', 'Signal Ridge', 'Beacon Point'];
   $('#districts').innerHTML = names.map((n, i) => `<li class="${i === 15 ? 'boss' : ''}"><span>DISTRICT ${String(i + 1).padStart(2, '0')}</span><b>${n.toUpperCase()}</b></li>`).join('');
   hero.dataset.n = 'NEON MILE';
 
