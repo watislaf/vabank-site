@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Vabank · roll, split, get away</title>
+<meta name="description" content="A roguelike dice heist. Split every roll between the vault and the getaway car, hire a crew and outrun the Kingpin. Coming 2027 to PC, Mac and mobile.">
+<meta property="og:title" content="Vabank · roll, split, get away">
+<meta property="og:description" content="A roguelike dice heist. Split every roll between the vault and the getaway car.">
+<meta property="og:image" content="https://vabank.pixelowski.com/img/hero.jpg">
+<meta property="og:url" content="https://vabank.pixelowski.com/">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#100d20">
+<link rel="canonical" href="https://vabank.pixelowski.com/">
+<link rel="icon" href="img/icon.png">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<link rel="preload" href="fonts/jersey-10.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="img/hero.webp" as="image">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="crt" aria-hidden="true"></div>
+
+<nav class="hud" aria-label="Game status">
+  <div class="chip dist">DISTRICT <b id="dist">01</b> · <span id="distName">NEON MILE</span></div>
+  <div class="chip cash" title="Your best take on this page">BEST TAKE <b id="best">$0</b></div>
+  <button class="chip radio" id="radio" aria-pressed="false" title="Play the soundtrack"><span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span> <span id="radioLbl">RADIO OFF</span></button>
+  <audio id="track" src="radio.m4a" preload="none" loop></audio>
+</nav>
+
+<header class="hero" id="top" data-d="01" data-n="NEON MILE">
+  <div class="bg" aria-hidden="true"></div>
+  <div>
+    <h1 class="logo" aria-label="Vabank"><span style="--i:0">V</span><span style="--i:1">A</span><span style="--i:2">B</span><span style="--i:3">A</span><span style="--i:4">N</span><span style="--i:5">K</span></h1>
+    <p class="tagline">ROLL. SPLIT. <em>GET AWAY.</em></p>
+    <p class="pitch">Last night you rolled dice in the neon city. This morning you woke up in a stranger's red coupe with the Kingpin's whole bank on the passenger seat. Every crew in town wants it back. Floor it.</p>
+    <div class="cta">
+      <a class="btn" href="#heist">🎲 ROLL THE DICE</a>
+      <a class="btn mint" href="#story">▶ THE STORY</a>
+    </div>
+    <div class="platforms" aria-label="Platforms">
+      <span class="soon">COMING 2027</span><span>STEAM</span><span>EPIC</span><span>APP STORE</span><span>GOOGLE PLAY</span><span>ITCH.IO</span>
+    </div>
+  </div>
+  <div class="scrollhint" aria-hidden="true">▼ DRIVE ▼</div>
+</header>
+
+<div class="stripe" aria-hidden="true"></div>
+
+<section class="story" id="story" data-d="02" data-n="OLD HARBOR">
+  <div class="wrap">
+    <p class="kicker">CHAPTER ONE</p>
+    <h2>Friday night</h2>
+    <p class="lede">Pick your driver. Same night, same bag of cash, two very different comics.</p>
+    <div class="pick" role="group" aria-label="Pick your driver">
+      <button aria-pressed="true" data-who="roxy">ROXY<small>16-bit synthwave</small></button>
+      <button aria-pressed="false" data-who="rocco">ROCCO<small>1960s comic book</small></button>
+    </div>
+    <div class="comic" id="comic" style="--sheet:url(img/roxy.webp)">
+      <div class="panel" style="--n:0;--rot:-1deg;background-position:0 0"><span class="cap">Friday night. The neon city.</span></div>
+      <div class="panel" style="--n:1;--rot:1deg;background-position:50% 0"><span class="cap">One roll. All in.</span><span class="sfx">CLACK!</span></div>
+      <div class="panel" style="--n:2;--rot:-.5deg;background-position:100% 0"><span class="cap">Next morning. Whose car is this?</span></div>
+      <div class="panel" style="--n:3;--rot:.8deg;background-position:0 100%"><span class="cap">…and whose money?</span></div>
+      <div class="panel" style="--n:4;--rot:-1deg;background-position:50% 100%"><span class="cap">The Kingpin wants his bank back.</span><span class="sfx">RIIING!</span></div>
+      <div class="panel" style="--n:5;--rot:.6deg;background-position:100% 100%"><span class="cap">So floor it.</span><span class="sfx">VROOM!</span></div>
+    </div>
+  </div>
+</section>
+
+<div class="stripe" aria-hidden="true"></div>
+
+<section class="heist" id="heist" data-d="03" data-n="CASINO ROW">
+  <div class="wrap">
+    <p class="kicker">POCKET HEIST</p>
+    <h2>Split the roll</h2>
+    <p class="lede">A tiny taste of the table. Tap a die to send it to the <b style="color:var(--mint)">vault</b>, tap again for the <b style="color:var(--hot)">getaway car</b>. Reroll what's left, then score.</p>
+    <div class="table" id="table">
+      <div class="tray" id="tray" aria-label="Loose dice"></div>
+      <div class="zones">
+        <div class="zone vault" id="zVault"><h3>VAULT <small>sets the cash</small></h3><div class="dice" id="vault"></div><div class="read" id="vRead">—</div></div>
+        <div class="zone car" id="zCar"><h3>GETAWAY CAR <small>multiplies it</small></h3><div class="dice" id="car"></div><div class="read" id="cRead">×1</div></div>
+      </div>
+      <div class="total" aria-live="polite"><div class="eq" id="eq">Roll seven dice to start</div><div class="big" id="big">$0</div></div>
+      <div class="controls">
+        <button class="btn" id="roll">🎲 ROLL</button>
+        <button class="btn mint" id="score" disabled>💰 SCORE</button>
+        <span class="rr" id="rr"></span>
+      </div>
+    </div>
+    <div class="howto">
+      <div><b>1 · Roll</b>Seven dice hit the felt. Two rerolls for anything still loose.</div>
+      <div><b>2 · Split</b>Pairs, runs and full houses in the vault set the cash. Matches in the car multiply it.</div>
+      <div><b>3 · Get away</b>The real game adds 40 Crew, Gear, Gambits, bosses and a police tail.</div>
+    </div>
+  </div>
+</section>
+
+<div class="stripe" aria-hidden="true"></div>
+
+<section class="crew" id="crew" data-d="04" data-n="HIGH RISE">
+  <div class="wrap">
+    <p class="kicker">HIRE A CREW</p>
+    <h2>Bend the rules</h2>
+    <p class="lede">Forty Crew cards, each bending one rule. Line them up, fire them left to right, and turn a pair of threes into millions.</p>
+    <div class="hand reveal" id="hand"></div>
+    <p class="crewnote">Hover or tap a card · 7 of 52 Crew shown</p>
+  </div>
+</section>
+
+<div class="stripe" aria-hidden="true"></div>
+
+<section class="route" id="route" data-d="08" data-n="DAWN BRIDGE">
+  <div class="wrap">
+    <p class="kicker">THE DRIVE</p>
+    <h2>Sixteen districts. One night.</h2>
+    <p class="lede">Every district ends in a boss with a rule of its own. Survive the night and you might see the dawn bridge.</p>
+  </div>
+  <div class="road" tabindex="0" aria-label="Districts">
+    <ol id="districts"></ol>
+  </div>
+  <div class="wrap feats">
+    <ul class="loot reveal">
+      <li style="--c:var(--sun)"><b>40 Crew</b>plus 12 Gear and 10 Gambits</li>
+      <li style="--c:var(--hot)"><b>Boss rules</b>every district ends in a showdown</li>
+      <li style="--c:var(--mint)"><b>3 roads</b>three routes, three difficulty levels</li>
+      <li style="--c:var(--cyan)"><b>Classic Daily</b>a fresh seeded run every day</li>
+      <li style="--c:var(--pink)"><b>Split Puzzles</b>dice problems between runs</li>
+      <li style="--c:#ae8cfc"><b>Career</b>22 medals, 8 ranks, 36 skins</li>
+      <li style="--c:var(--sun)"><b>Original sax</b>a synthwave soundtrack</li>
+      <li style="--c:var(--mint)"><b>Fully offline</b>no ads, no in-game purchases, no account</li>
+    </ul>
+    <div class="phone reveal"><video src="img/combo.mp4" poster="img/combo-poster.jpg" muted loop playsinline autoplay preload="none" aria-label="A combo scoring in Vabank"></video></div>
+  </div>
+</section>
+
+<div class="stripe" aria-hidden="true"></div>
+
+<section class="tv" id="tv" data-d="12" data-n="GLACIER LAKE">
+  <div class="wrap">
+    <p class="kicker">NOW SHOWING</p>
+    <h2>On the tube</h2>
+  </div>
+  <div class="set reveal">
+    <div class="screen" id="screen"><span class="ch" id="ch">CH 1</span><img id="shot" src="img/2-boss-ahead.jpg" alt="" width="1280" height="720"></div>
+    <div class="knobs">
+      <button class="btn ghost" id="prev" aria-label="Previous screenshot">◀</button>
+      <span class="lbl" id="lbl">BOSS AHEAD</span>
+      <button class="btn ghost" id="next" aria-label="Next screenshot">▶</button>
+    </div>
+  </div>
+</section>
+
+<section class="dawn" id="dawn" data-d="16" data-n="BEACON POINT">
+  <div class="reveal">
+    <p class="kicker">THE END?</p>
+    <h2>See you at dawn</h2>
+    <p>Vabank rolls out in 2027 on Steam, Epic, the App Store, Google Play and itch.io.</p>
+    <div class="signup">
+      <span class="px" style="font-size:26px;color:var(--sun)">WANT A HEADS-UP?</span>
+      <a class="btn mint" href="mailto:pixelowski.games@gmail.com?subject=Tell%20me%20when%20Vabank%20is%20out">✉ TELL ME AT LAUNCH</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span class="studio"><img src="img/pixelowski.png" alt="" width="40" height="40"> PIXELOWSKI</span>
+    <span><a href="mailto:pixelowski.games@gmail.com">pixelowski.games@gmail.com</a> · <a href="privacy.html">Privacy</a> · © 2026 Pixelowski</span>
+  </div>
+</footer>
+
+<script src="main.js" defer></script>
+</body>
+</html>
