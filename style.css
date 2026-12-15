@@ -369,3 +369,13 @@ section+section{border-top:1px solid #ffffff0d}
 footer{border-top:1px solid #ffffff12;padding:28px clamp(20px,4vw,48px) 40px}
 footer .wrap{max-width:none}
 .dawn::before{background:radial-gradient(60% 70% at 50% 50%,rgba(16,13,32,.88),rgba(16,13,32,.55) 70%,rgba(16,13,32,.35)),linear-gradient(var(--ink),transparent 20%,transparent 80%,var(--ink))}
+/* confirm step card */
+.hero-signup .done.pending{background:none;border:0;padding:0}
+.confirm-card{display:flex;gap:16px;align-items:flex-start;text-align:left;background:linear-gradient(135deg,#2a1d0a,#1b1430);border:2px solid var(--sun);border-radius:16px;padding:18px 20px;box-shadow:0 0 0 6px #ffd45a22,0 14px 30px rgba(0,0,0,.5);animation:ccpulse 1.6s ease-in-out 3}
+.cc-icon{flex:none;width:48px;height:48px;border-radius:12px;background:var(--sun);color:var(--ink);display:grid;place-items:center;font-size:26px;animation:ccbob 1.2s ease-in-out infinite}
+.cc-title{margin:0 0 6px;font:400 26px/1 var(--pixel);color:var(--sun);letter-spacing:.5px}
+.cc-text{margin:0;font:500 15px/1.45 Barlow;color:var(--paper)}
+.cc-text b{color:var(--mint);word-break:break-all}
+.cc-open{margin-top:12px;font-size:20px;padding:9px 16px 7px}
+@keyframes ccpulse{50%{box-shadow:0 0 0 12px #ffd45a10,0 14px 30px rgba(0,0,0,.5)}}
+@keyframes ccbob{50%{transform:translateY(-3px) rotate(-6deg)}}

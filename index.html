@@ -180,11 +180,27 @@
 <script src="stores.js" defer></script>
 <script src="main.js" defer></script>
 <script>
-const showDone = (msg) => document.querySelectorAll('.bd-form').forEach((f) => {
+const mailHosts = {'gmail.com':'https://mail.google.com/mail/u/0/#search/from%3Abuttondown','googlemail.com':'https://mail.google.com/','outlook.com':'https://outlook.live.com/mail/','hotmail.com':'https://outlook.live.com/mail/','live.com':'https://outlook.live.com/mail/','yahoo.com':'https://mail.yahoo.com/','icloud.com':'https://www.icloud.com/mail','me.com':'https://www.icloud.com/mail','proton.me':'https://mail.proton.me/','protonmail.com':'https://mail.proton.me/','wp.pl':'https://poczta.wp.pl/','o2.pl':'https://poczta.o2.pl/','onet.pl':'https://poczta.onet.pl/','interia.pl':'https://poczta.interia.pl/'};
+const confirmCard = (email) => {
+  const host = (email.split('@')[1] || '').toLowerCase();
+  const url = mailHosts[host];
+  const card = document.createElement('div');
+  card.className = 'confirm-card';
+  card.innerHTML = '<div class="cc-icon" aria-hidden="true">✉</div><div><p class="cc-title">One more step: confirm your email</p><p class="cc-text">We just sent a confirmation link to <b></b>. Click it, or you won\'t get the launch email. Not there? Check Spam or Promotions.</p></div>';
+  card.querySelector('b').textContent = email || 'your inbox';
+  if (url) { const a = document.createElement('a'); a.className = 'btn mint cc-open'; a.href = url; a.target = '_blank'; a.rel = 'noopener'; a.textContent = 'OPEN MY INBOX'; card.lastElementChild.append(a); }
+  return card;
+};
+const showDone = (msg, email) => document.querySelectorAll('.bd-form').forEach((f) => {
   f.hidden = true; f.style.display = 'none';
-  const d = f.parentElement.querySelector('.bd-done'); if (msg) d.textContent = msg; d.hidden = false;
+  const d = f.parentElement.querySelector('.bd-done');
+  if (msg) { d.textContent = msg; } else { d.replaceChildren(confirmCard(email)); d.classList.add('pending'); }
+  d.hidden = false;
 });
-document.querySelectorAll('.bd-form').forEach((f) => f.addEventListener('submit', () => setTimeout(() => showDone(), 200)));
+document.querySelectorAll('.bd-form').forEach((f) => f.addEventListener('submit', () => {
+  const email = f.querySelector('input[type=email]').value.trim();
+  setTimeout(() => showDone(null, email), 200);
+}));
 if (/[?&]subscribed=1/.test(location.search)) {
   addEventListener('DOMContentLoaded', () => {
     showDone("You're on the list ✔ See you at launch");
