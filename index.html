@@ -35,6 +35,17 @@
     <h1 class="logo" aria-label="Vabank"><span style="--i:0">V</span><span style="--i:1">A</span><span style="--i:2">B</span><span style="--i:3">A</span><span style="--i:4">N</span><span style="--i:5">K</span></h1>
     <p class="tagline">ROLL. SPLIT. <em>GET AWAY.</em></p>
     <p class="pitch">Last night you rolled dice in the neon city. This morning you woke up in a stranger's red coupe with the Kingpin's whole bank on the passenger seat. Every crew in town wants it back. Floor it.</p>
+    <div class="signup hero-signup" id="signup">
+      <label for="bd-email" class="px" style="font-size:26px;color:var(--sun)">GET A HEADS-UP AT LAUNCH</label>
+      <form action="https://buttondown.com/api/emails/embed-subscribe/pixelowski" method="post" target="bd-sink" class="embeddable-buttondown-form" id="bd-form">
+        <input type="email" name="email" id="bd-email" required placeholder="you@example.com" autocomplete="email">
+        <input type="hidden" name="tag" value="launch">
+        <button class="btn mint" type="submit">✉ TELL ME AT LAUNCH</button>
+      </form>
+      <p class="done" id="bd-done" hidden>CHECK YOUR INBOX TO CONFIRM ✔</p>
+      <iframe name="bd-sink" title="Signup" hidden></iframe>
+      <p class="fine">One email at launch, maybe one before. No spam, unsubscribe any time. <a href="privacy.html">Privacy</a> · <a href="https://buttondown.com/refer/pixelowski" target="_blank" rel="noopener">Powered by Buttondown</a></p>
+    </div>
     <div class="cta">
       <a class="btn" href="#heist">🎲 ROLL THE DICE</a>
       <a class="btn mint" href="#story">▶ THE STORY</a>
@@ -156,15 +167,7 @@
     <h2>See you at dawn</h2>
     <p>Vabank rolls out in 2027 on Steam, Epic, the App Store, Google Play and itch.io.</p>
     <nav class="stores" data-stores aria-label="Get Vabank"></nav>
-    <div class="signup">
-      <label for="bd-email" class="px" style="font-size:26px;color:var(--sun)">WANT A HEADS-UP?</label>
-      <form action="https://buttondown.com/api/emails/embed-subscribe/pixelowski" method="post" target="_blank" class="embeddable-buttondown-form">
-        <input type="email" name="email" id="bd-email" required placeholder="you@example.com" autocomplete="email">
-        <input type="hidden" name="tag" value="launch">
-        <button class="btn mint" type="submit">✉ TELL ME AT LAUNCH</button>
-      </form>
-      <p class="fine">One email at launch, maybe one before. No spam, unsubscribe any time. <a href="privacy.html">Privacy</a> · <a href="https://buttondown.com/refer/pixelowski" target="_blank" rel="noopener">Powered by Buttondown</a></p>
-    </div>
+    <p><a class="btn mint" href="#signup">✉ GET THE LAUNCH HEADS-UP</a></p>
   </div>
 </section>
 
@@ -177,5 +180,20 @@
 
 <script src="stores.js" defer></script>
 <script src="main.js" defer></script>
+<script>
+document.getElementById('bd-form').addEventListener('submit', (e) => {
+  const f = e.target;
+  setTimeout(() => { f.hidden = true; document.getElementById('bd-done').hidden = false; }, 200);
+});
+if (/[?&]subscribed=1/.test(location.search)) {
+  addEventListener('DOMContentLoaded', () => {
+    document.getElementById('bd-form').hidden = true;
+    const d = document.getElementById('bd-done');
+    d.textContent = "YOU'RE ON THE LIST ✔ SEE YOU AT LAUNCH";
+    d.hidden = false;
+    document.getElementById('signup').scrollIntoView({block:'center'});
+  });
+}
+</script>
 </body>
 </html>

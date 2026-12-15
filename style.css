@@ -251,3 +251,5 @@ footer .studio img{width:40px;height:40px;border-radius:8px;image-rendering:pixe
 .signup .fine{font-size:13px;color:var(--muted);margin:0;max-width:30em}
 .signup .done{font:400 24px/1.1 var(--pixel);color:var(--mint);margin:0}
 .shots.art{align-items:start}
+.signup [hidden]{display:none!important}
+.hero-signup{margin:0 auto 22px;background:#100d20dd}
