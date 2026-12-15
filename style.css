@@ -228,3 +228,26 @@ footer .studio img{width:40px;height:40px;border-radius:8px;image-rendering:pixe
   *,*::before,*::after{animation:none!important;transition:none!important}
   .reveal,.panel{opacity:1!important;transform:none!important}
 }
+
+/* press kit */
+.press .lede{color:var(--muted)}
+.facts{display:grid;grid-template-columns:max-content 1fr;gap:6px 18px;margin:0}
+.facts dt{font:800 13px/1.6 Barlow;text-transform:uppercase;letter-spacing:1px;color:var(--sun)}
+.facts dd{margin:0}
+.press ul{padding-left:1.2em}
+.press .note{color:var(--muted);font-size:15px;margin:-8px 0 12px}
+.shots{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.shots a{display:block;border:3px solid #000;border-radius:6px;overflow:hidden;background:var(--dark);box-shadow:0 6px 0 rgba(0,0,0,.5);color:var(--muted);text-decoration:none;font-size:14px;transition:transform .12s}
+.shots a:hover{transform:translateY(-3px)}
+.shots img{display:block;width:100%;height:auto}
+.shots span{display:block;padding:6px 10px}
+.shots .logo-dl img{object-fit:contain;aspect-ratio:16/9;padding:16px;background:repeating-conic-gradient(#2a2440 0 25%,#1d1833 0 50%) 0 0/20px 20px}
+@media (max-width:600px){.facts{grid-template-columns:1fr}.facts dd{margin-bottom:8px}.shots{grid-template-columns:1fr}}
+
+/* launch list signup */
+.signup form{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+.signup input[type=email]{font:500 18px/1 Barlow;padding:12px 14px;min-width:240px;border-radius:10px;border:3px solid var(--edge);background:var(--dark);color:var(--paper)}
+.signup input[type=email]:focus{outline:none;border-color:var(--mint)}
+.signup .fine{font-size:13px;color:var(--muted);margin:0;max-width:30em}
+.signup .done{font:400 24px/1.1 var(--pixel);color:var(--mint);margin:0}
+.shots.art{align-items:start}
