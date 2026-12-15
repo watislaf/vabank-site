@@ -156,9 +156,14 @@
     <h2>See you at dawn</h2>
     <p>Vabank rolls out in 2027 on Steam, Epic, the App Store, Google Play and itch.io.</p>
     <nav class="stores" data-stores aria-label="Get Vabank"></nav>
-    <div class="signup" data-signup>
-      <span class="px" style="font-size:26px;color:var(--sun)">WANT A HEADS-UP?</span>
-      <a class="btn mint" data-fallback href="mailto:pixelowski.games@gmail.com?subject=Tell%20me%20when%20Vabank%20is%20out">✉ TELL ME AT LAUNCH</a>
+    <div class="signup">
+      <label for="bd-email" class="px" style="font-size:26px;color:var(--sun)">WANT A HEADS-UP?</label>
+      <form action="https://buttondown.com/api/emails/embed-subscribe/pixelowski" method="post" target="_blank" class="embeddable-buttondown-form">
+        <input type="email" name="email" id="bd-email" required placeholder="you@example.com" autocomplete="email">
+        <input type="hidden" name="tag" value="launch">
+        <button class="btn mint" type="submit">✉ TELL ME AT LAUNCH</button>
+      </form>
+      <p class="fine">One email at launch, maybe one before. No spam, unsubscribe any time. <a href="privacy.html">Privacy</a> · <a href="https://buttondown.com/refer/pixelowski" target="_blank" rel="noopener">Powered by Buttondown</a></p>
     </div>
   </div>
 </section>
@@ -172,6 +177,5 @@
 
 <script src="stores.js" defer></script>
 <script src="main.js" defer></script>
-<script src="signup.js" defer></script>
 </body>
 </html>
