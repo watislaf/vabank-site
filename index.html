@@ -7,7 +7,7 @@
 <meta name="description" content="A roguelike dice heist. Split every roll between the vault and the getaway car, hire a crew and outrun the Kingpin. Coming 2027 to PC, Mac and mobile.">
 <meta property="og:title" content="Vabank · roll, split, get away">
 <meta property="og:description" content="A roguelike dice heist. Split every roll between the vault and the getaway car.">
-<meta property="og:image" content="https://vabank.pixelowski.com/img/hero.jpg">
+<meta property="og:image" content="https://vabank.pixelowski.com/press/key-art-wide.jpg">
 <meta property="og:url" content="https://vabank.pixelowski.com/">
 <meta property="og:type" content="website">
 <meta name="twitter:card" content="summary_large_image">
@@ -16,8 +16,8 @@
 <link rel="icon" href="img/icon.png">
 <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
 <link rel="preload" href="fonts/jersey-10.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="img/hero.webp" as="image">
-<link rel="stylesheet" href="style.css">
+<link rel="preload" href="img/key-hilltop.webp" as="image">
+<link rel="stylesheet" href="style.css?v=4">
 </head>
 <body>
 <div class="crt" aria-hidden="true"></div>
@@ -31,27 +31,24 @@
 
 <header class="hero" id="top" data-d="01" data-n="NEON MILE">
   <div class="bg" aria-hidden="true"></div>
-  <div>
+  <div class="hero-in">
+    <p class="eyebrow">A roguelike dice heist · Coming 2027</p>
     <h1 class="logo" aria-label="Vabank"><span style="--i:0">V</span><span style="--i:1">A</span><span style="--i:2">B</span><span style="--i:3">A</span><span style="--i:4">N</span><span style="--i:5">K</span></h1>
     <p class="tagline">ROLL. SPLIT. <em>GET AWAY.</em></p>
-    <p class="pitch">Last night you rolled dice in the neon city. This morning you woke up in a stranger's red coupe with the Kingpin's whole bank on the passenger seat. Every crew in town wants it back. Floor it.</p>
+    <p class="pitch">You woke up in a stranger's coupe with the Kingpin's whole bank on the seat. Split every roll between the vault and the getaway car, hire a crew, and outrun the city.</p>
     <div class="signup hero-signup" id="signup">
-      <label for="bd-email" class="px" style="font-size:26px;color:var(--sun)">GET A HEADS-UP AT LAUNCH</label>
       <form action="https://buttondown.com/api/emails/embed-subscribe/pixelowski" method="post" target="bd-sink" class="embeddable-buttondown-form" id="bd-form">
-        <input type="email" name="email" id="bd-email" required placeholder="you@example.com" autocomplete="email">
+        <label for="bd-email" class="sr">Your email</label>
+        <input type="email" name="email" id="bd-email" required placeholder="Your email" autocomplete="email">
         <input type="hidden" name="tag" value="launch">
-        <button class="btn mint" type="submit">✉ TELL ME AT LAUNCH</button>
+        <button class="btn mint" type="submit">GET NOTIFIED</button>
       </form>
-      <p class="done" id="bd-done" hidden>CHECK YOUR INBOX TO CONFIRM ✔</p>
+      <p class="done" id="bd-done" hidden>Check your inbox to confirm ✔</p>
       <iframe name="bd-sink" title="Signup" hidden></iframe>
-      <p class="fine">One email at launch, maybe one before. No spam, unsubscribe any time. <a href="privacy.html">Privacy</a> · <a href="https://buttondown.com/refer/pixelowski" target="_blank" rel="noopener">Powered by Buttondown</a></p>
+      <p class="fine">One email at launch. No spam. <a href="privacy.html">Privacy</a></p>
     </div>
-    <div class="cta">
-      <a class="btn" href="#heist">🎲 ROLL THE DICE</a>
-      <a class="btn mint" href="#story">▶ THE STORY</a>
-    </div>
-    <div class="platforms"><span class="soon">COMING 2027</span></div>
-    <nav class="stores" data-stores aria-label="Get Vabank"></nav>
+    <p class="hero-links"><a href="#story">▶ Read the story</a><a href="#heist">🎲 Try the dice</a><a href="https://discord.gg/Dc9D9sUCj" target="_blank" rel="noopener">Join the Discord</a></p>
+    <p class="hero-plat">Steam · Epic · App Store · Google Play · itch.io</p>
   </div>
   <div class="scrollhint" aria-hidden="true">▼ DRIVE ▼</div>
 </header>
@@ -183,13 +180,13 @@
 <script>
 document.getElementById('bd-form').addEventListener('submit', (e) => {
   const f = e.target;
-  setTimeout(() => { f.hidden = true; document.getElementById('bd-done').hidden = false; }, 200);
+  setTimeout(() => { f.hidden = true; f.style.display = 'none'; document.getElementById('bd-done').hidden = false; }, 200);
 });
 if (/[?&]subscribed=1/.test(location.search)) {
   addEventListener('DOMContentLoaded', () => {
-    document.getElementById('bd-form').hidden = true;
+    const f = document.getElementById('bd-form'); f.hidden = true; f.style.display = 'none';
     const d = document.getElementById('bd-done');
-    d.textContent = "YOU'RE ON THE LIST ✔ SEE YOU AT LAUNCH";
+    d.textContent = "You're on the list ✔ See you at launch";
     d.hidden = false;
     document.getElementById('signup').scrollIntoView({block:'center'});
   });

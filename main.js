@@ -29,17 +29,7 @@
   }), { threshold: 0.25 });
   document.querySelectorAll('[data-d], .reveal, .comic').forEach((el) => io.observe(el));
 
-  /* ---------- floating dice in hero ---------- */
   const hero = $('.hero');
-  [[8, 18, -20, 0], [86, 22, 15, -1.5], [14, 70, 30, -3], [80, 66, -35, -4.5]].forEach(([x, y, r, d]) => {
-    const die = document.createElement('div');
-    die.className = 'die floaty';
-    die.dataset.v = 1 + Math.floor(Math.random() * 6);
-    die.style.cssText = `left:${x}%;top:${y}%;--r:${r}deg;animation-delay:${d}s;--s:56px;cursor:default`;
-    die.innerHTML = '<i></i>'.repeat(9);
-    die.setAttribute('aria-hidden', 'true');
-    hero.appendChild(die);
-  });
 
   /* ---------- story driver pick ---------- */
   const comic = $('#comic');
