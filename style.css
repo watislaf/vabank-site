@@ -305,3 +305,67 @@ footer .studio img{width:40px;height:40px;border-radius:8px;image-rendering:pixe
   .hero .bg{height:min(102vw,900px);background-image:url(img/key-hilltop-mobile.webp)}
   .hero::before{background:linear-gradient(180deg,rgba(16,13,32,0) 0,rgba(16,13,32,0) calc(min(102vw,900px) - 120px),var(--ink) min(102vw,900px))}
 }
+
+/* ===== site polish v2 (2026-12-15) ===== */
+.crt{display:none}
+.stripe{display:none}
+/* top nav */
+.topnav{padding:12px clamp(16px,4vw,48px);background:linear-gradient(#100d20f2,#100d20cc);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-bottom:1px solid #ffffff12;gap:24px}
+.topnav .brand{font:400 30px/1 var(--pixel);color:var(--sun);text-decoration:none;letter-spacing:1px}
+.navlinks{display:flex;gap:26px;margin-right:auto;margin-left:18px}
+.navlinks a{font:800 14px/1 Barlow;letter-spacing:.5px;color:#d8cdea;text-decoration:none}
+.navlinks a:hover{color:var(--mint)}
+.navright{display:flex;gap:12px;align-items:center}
+.topnav .radio{display:none}
+.navcta{font-size:20px;padding:9px 16px 7px;box-shadow:0 4px 0 #1f6b55}
+@media (max-width:860px){.navlinks{display:none}.topnav .brand{font-size:26px}}
+/* sections */
+section{padding:clamp(80px,10vw,128px) clamp(20px,4vw,48px)}
+.kicker{font:800 13px/1 Barlow;letter-spacing:3px;text-transform:uppercase;color:var(--mint);margin:0 0 12px}
+h2{font-size:clamp(44px,5.6vw,72px);color:var(--paper);text-shadow:none;margin:0 0 16px;line-height:.95}
+.lede{color:#cfc3e3;font-size:19px;max-width:34em}
+.story{background:#120e24}
+.heist{background:var(--ink)}
+.crew{background:#120e24}
+.route{background:var(--ink)}
+.tv{background:#120e24}
+section+section{border-top:1px solid #ffffff0d}
+/* story */
+.panel{border:3px solid #000;border-radius:10px;box-shadow:0 14px 30px rgba(0,0,0,.45)}
+.comic{gap:16px}
+.pick button{border-width:2px;box-shadow:none;border-radius:12px}
+.pick button[aria-pressed=true]{transform:none;background:#241b44}
+/* pocket heist */
+.table{border:1px solid #ffffff1a;box-shadow:0 30px 60px rgba(0,0,0,.45);border-radius:22px;padding:clamp(16px,3vw,28px);max-width:900px;margin:0 auto}
+.zone{border:2px solid #ffffff14;background:#0d0a1c66;min-height:118px}
+.zone.vault{border-color:#68eabe40}.zone.car{border-color:#ff838140}
+.howto{max-width:900px;margin:24px auto 0}
+.howto div{border:1px solid #ffffff14;background:#17122d;border-radius:14px;padding:16px 18px}
+.heist .wrap>.kicker,.heist .wrap>h2,.heist .wrap>.lede{text-align:center;margin-left:auto;margin-right:auto}
+/* crew */
+.crew .wrap>.kicker,.crew .wrap>h2,.crew .wrap>.lede{text-align:center;margin-left:auto;margin-right:auto}
+/* route */
+.road li{background:#17122d;border:1px solid #ffffff1f;box-shadow:none;border-radius:12px}
+.road li.boss{background:#3a1430;border-color:#ff838166}
+.road ol::before{opacity:.25}
+.loot li{border:1px solid #ffffff14;border-left:4px solid var(--c,var(--mint));background:#17122d;border-radius:12px;padding:14px 16px}
+.loot li:hover{transform:none}
+.phone{border:8px solid #000;box-shadow:0 30px 60px rgba(0,0,0,.5);transform:none}
+/* screens */
+.tv .wrap>.kicker,.tv .wrap>h2{text-align:center}
+.set{background:none;box-shadow:none;padding:0 0 64px}
+.screen{border:1px solid #ffffff1f;border-radius:16px;box-shadow:0 30px 60px rgba(0,0,0,.5)}
+.screen::after{background:none}
+.screen .ch{display:none}
+.knobs .lbl{color:var(--muted);font:800 13px/1 Barlow;letter-spacing:2px}
+/* closing */
+.dawn{min-height:auto;padding:clamp(100px,12vw,160px) 20px}
+.dawn-in{max-width:620px;margin:0 auto;text-align:center}
+.dawn h2{font-size:clamp(44px,6vw,76px)}
+.dawn .lede{margin:0 auto 26px;text-shadow:0 2px 6px #000}
+.dawn .hero-signup{margin:0 auto 34px}
+.dawn .stores{margin-top:0}
+/* footer */
+footer{border-top:1px solid #ffffff12;padding:28px clamp(20px,4vw,48px) 40px}
+footer .wrap{max-width:none}
+.dawn::before{background:radial-gradient(60% 70% at 50% 50%,rgba(16,13,32,.88),rgba(16,13,32,.55) 70%,rgba(16,13,32,.35)),linear-gradient(var(--ink),transparent 20%,transparent 80%,var(--ink))}

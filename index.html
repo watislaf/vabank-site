@@ -22,10 +22,14 @@
 <body>
 <div class="crt" aria-hidden="true"></div>
 
-<nav class="hud" aria-label="Game status">
-  <div class="chip dist">DISTRICT <b id="dist">01</b> · <span id="distName">NEON MILE</span></div>
-  <div class="chip cash" title="Your best take on this page">BEST TAKE <b id="best">$0</b></div>
-  <button class="chip radio" id="radio" aria-pressed="false" title="Play the soundtrack"><span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span> <span id="radioLbl">RADIO OFF</span></button>
+<nav class="hud topnav" aria-label="Main">
+  <a class="brand" href="#top">VABANK</a>
+  <div class="navlinks"><a href="#story">Story</a><a href="#heist">How it plays</a><a href="#crew">Crew</a><a href="#tv">Screens</a><a href="press.html">Press</a></div>
+  <div class="navright">
+    <button class="chip radio" id="radio" aria-pressed="false" title="Play the soundtrack"><span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span> <span id="radioLbl">RADIO OFF</span></button>
+    <a class="btn mint navcta" href="#signup">Get notified</a>
+  </div>
+  <span hidden><b id="dist">01</b><span id="distName"></span><b id="best">$0</b></span>
   <audio id="track" src="radio.m4a" preload="none" loop></audio>
 </nav>
 
@@ -37,13 +41,13 @@
     <p class="tagline">ROLL. SPLIT. <em>GET AWAY.</em></p>
     <p class="pitch">You woke up in a stranger's coupe with the Kingpin's whole bank on the seat. Split every roll between the vault and the getaway car, hire a crew, and outrun the city.</p>
     <div class="signup hero-signup" id="signup">
-      <form action="https://buttondown.com/api/emails/embed-subscribe/pixelowski" method="post" target="bd-sink" class="embeddable-buttondown-form" id="bd-form">
+      <form action="https://buttondown.com/api/emails/embed-subscribe/pixelowski" method="post" target="bd-sink" class="embeddable-buttondown-form bd-form" id="bd-form">
         <label for="bd-email" class="sr">Your email</label>
         <input type="email" name="email" id="bd-email" required placeholder="Your email" autocomplete="email">
         <input type="hidden" name="tag" value="launch">
         <button class="btn mint" type="submit">GET NOTIFIED</button>
       </form>
-      <p class="done" id="bd-done" hidden>Check your inbox to confirm ✔</p>
+      <p class="done bd-done" id="bd-done" hidden>Check your inbox to confirm ✔</p>
       <iframe name="bd-sink" title="Signup" hidden></iframe>
       <p class="fine">One email at launch. No spam. <a href="privacy.html">Privacy</a></p>
     </div>
@@ -52,8 +56,6 @@
   </div>
   <div class="scrollhint" aria-hidden="true">▼ DRIVE ▼</div>
 </header>
-
-<div class="stripe" aria-hidden="true"></div>
 
 <section class="story" id="story" data-d="02" data-n="OLD HARBOR">
   <div class="wrap">
@@ -66,7 +68,7 @@
     </div>
     <div class="comic" id="comic" style="--sheet:url(img/roxy.webp)">
       <div class="panel" style="--n:0;--rot:-1deg;background-position:0 0"><span class="cap">Friday night. The neon city.</span></div>
-      <div class="panel" style="--n:1;--rot:1deg;background-position:50% 0"><span class="cap">One roll. All in.</span><span class="sfx">CLACK!</span></div>
+      <div class="panel" style="--n:1;--rot:1deg;background-position:50% 0"><span class="cap">One roll. One wild night.</span><span class="sfx">CLACK!</span></div>
       <div class="panel" style="--n:2;--rot:-.5deg;background-position:100% 0"><span class="cap">Next morning. Whose car is this?</span></div>
       <div class="panel" style="--n:3;--rot:.8deg;background-position:0 100%"><span class="cap">…and whose money?</span></div>
       <div class="panel" style="--n:4;--rot:-1deg;background-position:50% 100%"><span class="cap">The Kingpin wants his bank back.</span><span class="sfx">RIIING!</span></div>
@@ -74,8 +76,6 @@
     </div>
   </div>
 </section>
-
-<div class="stripe" aria-hidden="true"></div>
 
 <section class="heist" id="heist" data-d="03" data-n="THEATER ROW">
   <div class="wrap">
@@ -103,19 +103,15 @@
   </div>
 </section>
 
-<div class="stripe" aria-hidden="true"></div>
-
 <section class="crew" id="crew" data-d="04" data-n="HIGH RISE">
   <div class="wrap">
     <p class="kicker">HIRE A CREW</p>
     <h2>Bend the rules</h2>
     <p class="lede">Sixty Crew cards, each bending one rule. Line them up, fire them left to right, and turn a pair of threes into millions.</p>
     <div class="hand reveal" id="hand"></div>
-    <p class="crewnote">Hover or tap a card · 7 of 60 Crew shown</p>
+    <p class="crewnote">Hover or tap a card · 6 of 60 Crew shown</p>
   </div>
 </section>
-
-<div class="stripe" aria-hidden="true"></div>
 
 <section class="route" id="route" data-d="08" data-n="DAWN BRIDGE">
   <div class="wrap">
@@ -141,12 +137,10 @@
   </div>
 </section>
 
-<div class="stripe" aria-hidden="true"></div>
-
 <section class="tv" id="tv" data-d="12" data-n="GLACIER LAKE">
   <div class="wrap">
-    <p class="kicker">NOW SHOWING</p>
-    <h2>On the tube</h2>
+    <p class="kicker">Screens</p>
+    <h2>Straight from the game</h2>
   </div>
   <div class="set reveal">
     <div class="screen" id="screen"><span class="ch" id="ch">CH 1</span><img id="shot" src="img/2-boss-ahead.jpg" alt="" width="1280" height="720"></div>
@@ -159,12 +153,20 @@
 </section>
 
 <section class="dawn" id="dawn" data-d="16" data-n="BEACON POINT">
-  <div class="reveal">
-    <p class="kicker">THE END?</p>
-    <h2>See you at dawn</h2>
-    <p>Vabank rolls out in 2027 on Steam, Epic, the App Store, Google Play and itch.io.</p>
+  <div class="reveal dawn-in">
+    <p class="kicker">Coming 2027</p>
+    <h2>Be there when the bank opens</h2>
+    <p class="lede">One email on launch day, nothing else. Then wishlist on your store of choice.</p>
+    <div class="signup hero-signup">
+      <form action="https://buttondown.com/api/emails/embed-subscribe/pixelowski" method="post" target="bd-sink" class="embeddable-buttondown-form bd-form">
+        <label for="bd-email-2" class="sr">Your email</label>
+        <input type="email" name="email" id="bd-email-2" required placeholder="Your email" autocomplete="email">
+        <input type="hidden" name="tag" value="launch">
+        <button class="btn mint" type="submit">GET NOTIFIED</button>
+      </form>
+      <p class="done bd-done" hidden>Check your inbox to confirm ✔</p>
+    </div>
     <nav class="stores" data-stores aria-label="Get Vabank"></nav>
-    <p><a class="btn mint" href="#signup">✉ GET THE LAUNCH HEADS-UP</a></p>
   </div>
 </section>
 
@@ -178,16 +180,14 @@
 <script src="stores.js" defer></script>
 <script src="main.js" defer></script>
 <script>
-document.getElementById('bd-form').addEventListener('submit', (e) => {
-  const f = e.target;
-  setTimeout(() => { f.hidden = true; f.style.display = 'none'; document.getElementById('bd-done').hidden = false; }, 200);
+const showDone = (msg) => document.querySelectorAll('.bd-form').forEach((f) => {
+  f.hidden = true; f.style.display = 'none';
+  const d = f.parentElement.querySelector('.bd-done'); if (msg) d.textContent = msg; d.hidden = false;
 });
+document.querySelectorAll('.bd-form').forEach((f) => f.addEventListener('submit', () => setTimeout(() => showDone(), 200)));
 if (/[?&]subscribed=1/.test(location.search)) {
   addEventListener('DOMContentLoaded', () => {
-    const f = document.getElementById('bd-form'); f.hidden = true; f.style.display = 'none';
-    const d = document.getElementById('bd-done');
-    d.textContent = "You're on the list ✔ See you at launch";
-    d.hidden = false;
+    showDone("You're on the list ✔ See you at launch");
     document.getElementById('signup').scrollIntoView({block:'center'});
   });
 }

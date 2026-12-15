@@ -167,7 +167,6 @@
     ['phoenix', 'Phoenix', 'rare', 'Rare', 'Quadruple the multiplier after a bust or with no rerolls left.'],
     ['kingpin', 'Kingpin', 'legend', 'Legendary', 'Triple any multiplier of 14 or more.'],
     ['eight-arms', 'Eight Arms', 'com', 'Common', '+2 mult for every loose die, up to 8.'],
-    ['lucky-seven', 'Lucky Seven', 'unc', 'Uncommon', 'Triple mult when two getaway dice add up to seven.'],
     ['cherries', 'Cherries', 'com', 'Common', '+4 mult for a scoring 1 in the car.'],
   ];
   const hand = $('#hand');
