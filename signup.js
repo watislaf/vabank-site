@@ -2,7 +2,7 @@
    Paste the Buttondown username between the quotes once the account exists
    (buttondown.com, free up to 100 subscribers). Empty: the box keeps the old
    "email us" button, so nothing breaks before the list is set up. */
-const BUTTONDOWN_USER = '';
+const BUTTONDOWN_USER = 'pixelowski';
 
 (() => {
   const box = document.querySelector('[data-signup]');
